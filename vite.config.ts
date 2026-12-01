@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import preact from '@preact/preset-vite';
 import { defineConfig } from 'vitest/config';
-import { nachtzugContent } from './tools/vite/contentPlugin';
+import { nachtzugContent } from './tools/vite/contentPlugin.ts';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
 

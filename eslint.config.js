@@ -5,7 +5,8 @@ import tseslint from 'typescript-eslint';
 
 /**
  * Schichten (Abhängigkeiten zeigen nur nach innen):
- *   ui → application → domain,  adapters → ports → domain,  main (Composition Root) → alles
+ *   ui → application → domain,  adapters → ports → domain
+ * app/src/main.tsx ist der Composition Root und gehört bewusst keiner Schicht an.
  */
 const layers = [
   { type: 'domain', pattern: 'app/src/domain' },
@@ -13,7 +14,6 @@ const layers = [
   { type: 'application', pattern: 'app/src/application' },
   { type: 'adapters', pattern: 'app/src/adapters' },
   { type: 'ui', pattern: 'app/src/ui' },
-  { type: 'main', pattern: 'app/src/main.tsx', mode: 'file' },
 ];
 
 const allow = (from, to) => ({
@@ -63,7 +63,6 @@ export default tseslint.config(
             allow('application', ['domain', 'ports', 'application']),
             allow('adapters', ['domain', 'ports', 'adapters']),
             allow('ui', ['domain', 'application', 'ui']),
-            allow('main', ['domain', 'ports', 'application', 'adapters', 'ui']),
           ],
         },
       ],
