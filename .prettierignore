@@ -3,7 +3,7 @@ dist
 coverage
 test-results
 playwright-report
-site
+
 package-lock.json
 app/tests/e2e/**/*-snapshots
 app/src/ui/art/artwork.ts

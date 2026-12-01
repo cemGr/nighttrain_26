@@ -1,10 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
 /**
- * Zwei Projekte, eine Suite:
- *   legacy – die alte Version (site/) als Referenz („so verhält es sich heute“)
- *   app    – die neue Version; muss dieselben Tests bestehen (Abnahmekriterium)
- * Screenshots werden projektübergreifend geteilt, damit die neue App gegen die alte Optik geprüft wird.
+ * Browser-Tests gegen das Produktions-Image (Apache + Basic Auth, Test-Inhalte aus app/tests/fixtures).
+ * Entstanden als Charakterisierungstests gegen den Design-Export (Git-Tag v0-design-export):
+ * Die Screenshot-Referenzen stammen von dort und sichern die unveränderte Optik.
  */
 export default defineConfig({
   testDir: 'app/tests/e2e',
@@ -26,7 +25,6 @@ export default defineConfig({
     launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
   },
   projects: [
-    { name: 'legacy', use: { baseURL: process.env.LEGACY_URL ?? 'http://localhost:8081' } },
     {
       name: 'app',
       use: {

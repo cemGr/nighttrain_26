@@ -3,8 +3,7 @@
 #   docker compose run --rm unit             Unit- und Komponententests (Vitest)
 #   docker compose run --rm verify           Typecheck, Lint, Format, Tests mit Coverage, Build
 #   docker compose up -d web                 Produktions-Build hinter Apache + Basic Auth auf :8080
-#   docker compose up -d legacy              Alte Version (site/) zum Vergleich auf :8081
-#   docker compose run --rm e2e [--project=app|legacy]   Browser-Tests (Playwright)
+#   docker compose run --rm e2e              Browser-Tests (Playwright) gegen web-e2e
 #   docker compose run --rm tools <befehl>   Audio-/Content-Werkzeuge (ffmpeg, tsx)
 #   docker compose run --rm deploy [--dry-run]   Veröffentlichen per SFTP (siehe docs/BETRIEB.md)
 
@@ -58,17 +57,6 @@ services:
       - ./app/tests/fixtures/content/constellation.json:/usr/local/apache2/htdocs/constellation.json:ro
       - ./app/tests/fixtures/content/audio:/usr/local/apache2/htdocs/audio:ro
 
-  # Alte Version (Design-Export) mit denselben Test-Inhalten – Referenz für die Charakterisierungstests
-  legacy:
-    image: httpd:2.4-alpine
-    ports: ['8081:80']
-    volumes:
-      - ./site:/usr/local/apache2/htdocs:ro
-      - ./app/tests/fixtures/content/days.json:/usr/local/apache2/htdocs/days.json:ro
-      - ./app/tests/fixtures/content/config.js:/usr/local/apache2/htdocs/config.js:ro
-      - ./app/tests/fixtures/content/constellation.json:/usr/local/apache2/htdocs/constellation.json:ro
-      - ./app/tests/fixtures/content/audio:/usr/local/apache2/htdocs/audio:ro
-
   e2e:
     image: mcr.microsoft.com/playwright:v1.65.1-noble
     user: '1000:1000'
@@ -80,13 +68,12 @@ services:
     environment:
       HOME: /tmp
       APP_URL: http://web-e2e
-      LEGACY_URL: http://legacy
       E2E_USER: e2e
       E2E_PASSWORD: e2e-passwort
       CI: ${CI:-}
     entrypoint: ['npx', 'playwright', 'test']
     command: []
-    depends_on: [web-e2e, legacy]
+    depends_on: [web-e2e]
 
   tools:
     build: { context: ., dockerfile: docker/tools.Dockerfile }
