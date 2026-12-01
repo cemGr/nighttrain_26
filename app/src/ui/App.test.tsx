@@ -77,7 +77,8 @@ const windowButton = (day: number) =>
   screen.getByRole('button', { name: new RegExp(`^Fenster ${day},`) });
 const sheet = () => screen.getByRole('dialog', { name: /^Fahrkarte Nr\./, hidden: true });
 
-describe('App', () => {
+// jsdom rendert die vollständige Szene (viele SVGs) langsam – unter Coverage-Last braucht der erste Test mehrere Sekunden.
+describe('App', { timeout: 20_000 }, () => {
   it('zeigt beim ersten Besuch die Widmung und steigt nach dem Tipp ein', async () => {
     const { advance, repository } = await renderApp({ progress: emptyProgress() });
     expect(screen.getByText('Für Mara')).toBeInTheDocument();

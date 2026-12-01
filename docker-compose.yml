@@ -6,6 +6,7 @@
 #   docker compose up -d legacy              Alte Version (site/) zum Vergleich auf :8081
 #   docker compose run --rm e2e [--project=app|legacy]   Browser-Tests (Playwright)
 #   docker compose run --rm tools <befehl>   Audio-/Content-Werkzeuge (ffmpeg, tsx)
+#   docker compose run --rm deploy [--dry-run]   Veröffentlichen per SFTP (siehe docs/BETRIEB.md)
 
 x-node: &node
   build: { context: ., target: dev }
@@ -94,6 +95,21 @@ services:
     volumes:
       - .:/app
       - node_modules:/app/node_modules
+
+  # Veröffentlichen: nutzt den ssh-agent des Hosts (SSH-Key), Passwörter bleiben draußen.
+  deploy:
+    image: nachtzug-tools
+    build: { context: ., dockerfile: docker/tools.Dockerfile }
+    working_dir: /app
+    entrypoint: ['bash', 'tools/deploy.sh']
+    environment:
+      SSH_AUTH_SOCK: /ssh-agent
+      LFTP_PASSWORD: ${LFTP_PASSWORD:-}
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
+      - ${HOME}/.ssh/known_hosts:/home/node/.ssh/known_hosts:ro
 
 volumes:
   node_modules:
