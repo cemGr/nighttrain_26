@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.env
+# Persönliche Inhalte und Aufnahmen gehören nicht ins öffentliche Repo
+/content/
+/recordings/
+# Generiert beim Deploy
+.deploy/

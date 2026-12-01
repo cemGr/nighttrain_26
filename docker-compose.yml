@@ -1,0 +1,102 @@
+# Der Nachtzug – lokale Umgebung
+#   docker compose up dev                    Vite-Dev-Server auf http://localhost:5173
+#   docker compose run --rm unit             Unit- und Komponententests (Vitest)
+#   docker compose run --rm verify           Typecheck, Lint, Format, Tests mit Coverage, Build
+#   docker compose up -d web                 Produktions-Build hinter Apache + Basic Auth auf :8080
+#   docker compose run --rm e2e              Browser-Tests (Playwright) gegen web-e2e
+#   docker compose run --rm tools <befehl>   Audio-/Content-Werkzeuge (ffmpeg, tsx)
+#   docker compose run --rm deploy [--dry-run]   Veröffentlichen per SFTP (siehe docs/BETRIEB.md)
+
+x-node: &node
+  build: { context: ., target: dev }
+  image: nachtzug-dev
+  user: node
+  working_dir: /app
+  volumes:
+    - .:/app
+    - node_modules:/app/node_modules
+  environment:
+    CONTENT_DIR: ${CONTENT_DIR:-}
+
+services:
+  dev:
+    <<: *node
+    ports: ['5173:5173']
+
+  unit:
+    <<: *node
+    command: ['npm', 'test']
+
+  verify:
+    <<: *node
+    command: ['npm', 'run', 'verify']
+
+  web:
+    build: { context: ., target: prod }
+    image: nachtzug-web
+    ports: ['8080:80']
+    environment:
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:-nachtzug}
+      BASIC_AUTH_PASSWORD: ${BASIC_AUTH_PASSWORD:-nachtzug}
+    volumes:
+      - ${CONTENT_DIR:-./content.example}/days.json:/usr/local/apache2/htdocs/days.json:ro
+      - ${CONTENT_DIR:-./content.example}/config.json:/usr/local/apache2/htdocs/config.json:ro
+      - ${CONTENT_DIR:-./content.example}/constellation.json:/usr/local/apache2/htdocs/constellation.json:ro
+      - ${CONTENT_DIR:-./content.example}/audio:/usr/local/apache2/htdocs/audio:ro
+
+  # Gleiche App wie web, aber mit den Test-Inhalten aus app/tests/fixtures/content
+  web-e2e:
+    image: nachtzug-web
+    build: { context: ., target: prod }
+    environment:
+      BASIC_AUTH_USER: e2e
+      BASIC_AUTH_PASSWORD: e2e-passwort
+    volumes:
+      - ./app/tests/fixtures/content/days.json:/usr/local/apache2/htdocs/days.json:ro
+      - ./app/tests/fixtures/content/config.json:/usr/local/apache2/htdocs/config.json:ro
+      - ./app/tests/fixtures/content/constellation.json:/usr/local/apache2/htdocs/constellation.json:ro
+      - ./app/tests/fixtures/content/audio:/usr/local/apache2/htdocs/audio:ro
+
+  e2e:
+    image: mcr.microsoft.com/playwright:v1.65.1-noble
+    user: '1000:1000'
+    working_dir: /app
+    ipc: host
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+    environment:
+      HOME: /tmp
+      APP_URL: http://web-e2e
+      E2E_USER: e2e
+      E2E_PASSWORD: e2e-passwort
+      CI: ${CI:-}
+    entrypoint: ['npx', 'playwright', 'test']
+    command: []
+    depends_on: [web-e2e]
+
+  tools:
+    build: { context: ., dockerfile: docker/tools.Dockerfile }
+    image: nachtzug-tools
+    working_dir: /app
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+  # Veröffentlichen: nutzt den ssh-agent des Hosts (SSH-Key), Passwörter bleiben draußen.
+  deploy:
+    image: nachtzug-tools
+    build: { context: ., dockerfile: docker/tools.Dockerfile }
+    working_dir: /app
+    entrypoint: ['bash', 'tools/deploy.sh']
+    environment:
+      SSH_AUTH_SOCK: /ssh-agent
+      LFTP_PASSWORD: ${LFTP_PASSWORD:-}
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - ${SSH_AUTH_SOCK:-/dev/null}:/ssh-agent
+      - ${HOME}/.ssh/known_hosts:/home/node/.ssh/known_hosts:ro
+
+volumes:
+  node_modules:
