@@ -33,6 +33,7 @@ RUN apk add --no-cache apache2-utils \
       conf/httpd.conf \
  && rm -f htdocs/index.html
 COPY docker/httpd-entrypoint.sh /usr/local/bin/nachtzug-entrypoint
+COPY tools/render-htaccess.sh /usr/local/bin/render-htaccess
 COPY --from=build /app/dist/ htdocs/
 ENV HTPASSWD_PATH=/usr/local/apache2/auth/.htpasswd
 EXPOSE 80

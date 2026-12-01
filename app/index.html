@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#1B1631" />
+    <title>Der Nachtzug</title>
+    <!-- use-credentials: Das Manifest liegt hinter Basic Auth und braucht die Zugangsdaten mit. -->
+    <link rel="manifest" href="./manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="icon" href="./icons/icon-192.png" type="image/png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1b1631;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript
+      ><p style="color: #fff8e7; font-family: sans-serif; padding: 24px">
+        Der Nachtzug braucht JavaScript.
+      </p></noscript
+    >
+    <div id="app"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

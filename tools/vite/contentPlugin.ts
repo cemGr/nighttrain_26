@@ -119,10 +119,9 @@ export function nachtzugContent(projectRoot: string): Plugin {
     },
     closeBundle() {
       if (process.env.SKIP_CONTENT === '1') return;
-      cpSync(contentDir, config.build.outDir, { recursive: true });
-      config.logger.info(
-        `[nachtzug] Inhalte aus ${contentDir} nach ${config.build.outDir} kopiert`,
-      );
+      const outDir = resolve(config.root, config.build.outDir);
+      cpSync(contentDir, outDir, { recursive: true });
+      config.logger.info(`[nachtzug] Inhalte aus ${contentDir} nach ${outDir} kopiert`);
     },
   };
 }

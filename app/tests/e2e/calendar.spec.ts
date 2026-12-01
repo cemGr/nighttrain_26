@@ -164,3 +164,19 @@ test.describe('Themes', () => {
     await expect(page.getByText('2 von 24 Lichtern entzündet')).toBeVisible();
   });
 });
+
+test.describe('Robustheit', () => {
+  test('keine Fehler in der Konsole beim Öffnen und Abspielen', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    await seedState(page, { visited: true });
+    await openApp(page, '?test=3');
+    const sheet = await openTicket(page, 3);
+    await sheet.getByRole('button', { name: 'Abspielen' }).click();
+    await expect(sheet.getByRole('button', { name: 'Pause' })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

@@ -1,0 +1,195 @@
+/* Basis-Stile und Animationen aus dem Design (Optik 1:1). */
+:root {
+  --sky-top: #5e4f93;
+  --sky-mid: #8676bc;
+  --sky-bottom: #c9b8e8;
+  --desk: #1b1631;
+  --hill-far: #a9cdbb;
+  --hill-near: #86b49c;
+  --tree: #4e7d64;
+  --ground: #3f6656;
+  --rail: #2a463b;
+  --wagon: #cdebdb;
+  --roof: #5e4f93;
+  --accent: #8676bc;
+  --loco: #b7dcc8;
+  --boiler: #9fcdb5;
+  --wheel: #3b3170;
+  --win-dark: #3b3170;
+  --blind: #4c4185;
+  --blind-line: #3b3170;
+  --sheet: #382d69;
+  --text-soft: #dcd3f2;
+  --smoke: #eee8f8;
+  --snow: #f3f0fa;
+  --gold: #ebc77e;
+  --chip: rgba(255, 248, 231, 0.12);
+  --light: #ffe7a3;
+  --star: #fff6dc;
+  --text: #fff8e7;
+  --ink: #3a2f5b;
+  --ink-soft: #665a86;
+  --paper: #fbf4e4;
+  --paper-fold: #e6d9bf;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #1b1631;
+  overflow: hidden;
+}
+* {
+  box-sizing: border-box;
+}
+a {
+  color: #ffe7a3;
+}
+a:hover {
+  color: #fff6dc;
+}
+button {
+  font-family: inherit;
+}
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #fff6dc;
+  outline-offset: 3px;
+}
+button:focus:not(:focus-visible) {
+  outline: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+[data-nz-still='1'] * {
+  animation-play-state: paused !important;
+}
+@keyframes nzPulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes nzTwinkle {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.8);
+  }
+}
+@keyframes nzWiggle {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  45% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  70% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+}
+@keyframes nzSnow {
+  0% {
+    transform: translate3d(0, -20px, 0);
+  }
+  25% {
+    transform: translate3d(10px, 190px, 0);
+  }
+  50% {
+    transform: translate3d(-4px, 400px, 0);
+  }
+  75% {
+    transform: translate3d(8px, 610px, 0);
+  }
+  100% {
+    transform: translate3d(0, 820px, 0);
+  }
+}
+@keyframes nzFlicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.72;
+  }
+  21% {
+    opacity: 0.95;
+  }
+  47% {
+    opacity: 0.66;
+  }
+  52% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.8;
+  }
+  78% {
+    opacity: 0.97;
+  }
+}
+@keyframes nzFog {
+  0% {
+    transform: translate3d(-30px, 0, 0);
+  }
+  100% {
+    transform: translate3d(30px, 0, 0);
+  }
+}
+@keyframes nzSway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(2deg);
+  }
+}
+@keyframes nzNod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  45%,
+  70% {
+    transform: rotate(9deg) translateY(1px);
+  }
+}
+@keyframes nzBulb {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes nzSmoke {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(30px, -50px) scale(1.7);
+    opacity: 0;
+  }
+}

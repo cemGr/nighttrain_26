@@ -1,0 +1,22 @@
+/* Lokal eingebundene Schriften (Google Fonts, OFL), nur Latin-Subset. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/dmsans-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/lora-latin.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Lora';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(./fonts/lora-italic-latin.woff2) format('woff2');
+}
