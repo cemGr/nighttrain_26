@@ -4,7 +4,9 @@ import {
   calendarDay,
   daysBetween,
   greeting,
+  hourIn,
   parseIsoDate,
+  simulatedDate,
   wagonOfDay,
   windowState,
   zonedDate,
@@ -93,5 +95,23 @@ describe('greeting', () => {
     [2, 'Guten Morgen, Mara'],
   ])('%i Uhr → %s', (hour, text) => {
     expect(greeting(hour, 'Mara')).toBe(text);
+  });
+});
+
+describe('simulatedDate', () => {
+  it('Tag N liegt N-1 Tage nach dem Start', () => {
+    expect(simulatedDate(1, start)).toEqual(start);
+    expect(simulatedDate(24, start)).toEqual({ year: 2026, month: 12, day: 24 });
+  });
+
+  it('Tag 0 liegt drei Tage vor dem Start (Countdown sichtbar)', () => {
+    expect(simulatedDate(0, start)).toEqual({ year: 2026, month: 11, day: 28 });
+  });
+});
+
+describe('hourIn', () => {
+  it('liefert die Stunde in der Zeitzone', () => {
+    expect(hourIn(new Date('2026-12-04T23:30:00Z'), 'Europe/Berlin')).toBe(0);
+    expect(hourIn(new Date('2026-12-04T19:30:00Z'), 'Europe/Berlin')).toBe(20);
   });
 });

@@ -68,3 +68,15 @@ export function greeting(hour: number, name: string): string {
     hour < 11 ? 'Guten Morgen' : hour < 17 ? 'Guten Tag' : hour < 22 ? 'Guten Abend' : 'Gute Nacht';
   return `${salutation}, ${name}`;
 }
+
+/** Datum, das ein simulierter Kalendertag (Testmodus) darstellt; Tag 0 = drei Tage vor dem Start. */
+export const simulatedDate = (day: CalendarDay, start: CalendarDate): CalendarDate =>
+  addDays(start, day <= 0 ? -3 : Math.min(DAY_COUNT, day) - 1);
+
+/** Stunde (0–23) eines Zeitpunkts in einer Zeitzone. */
+export function hourIn(instant: Date, timeZone: string): number {
+  const hour = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', hourCycle: 'h23' })
+    .formatToParts(instant)
+    .find((part) => part.type === 'hour')?.value;
+  return Number(hour);
+}
