@@ -1,0 +1,197 @@
+{
+ "_hinweis": "Ein Eintrag pro Tag. duration in Sekunden (Fallback, bis die echte Länge aus der Datei geladen ist). audio: Pfad relativ zur Seite oder null, solange die Aufnahme fehlt. Live nur Einträge bis morgen hochladen.",
+ "days": [
+  {
+   "day": 1,
+   "title": "Der standhafte Zinnsoldat",
+   "chapter": "Die Kinderstube",
+   "teaser": "Ein Soldat aus Zinn mit nur einem Bein – und eine Tänzerin aus Papier, die er nie vergisst.",
+   "duration": 720,
+   "audio": "audio/01.mp3"
+  },
+  {
+   "day": 2,
+   "title": "Die roten Schuhe",
+   "chapter": "Die Dorfkirche",
+   "teaser": "Karen will die roten Schuhe um jeden Preis. Doch die Schuhe wollen tanzen, immer weiter.",
+   "duration": 840,
+   "audio": "audio/02.mp3"
+  },
+  {
+   "day": 3,
+   "title": "Die Blumen der kleinen Ida",
+   "chapter": "Der Schlossgarten",
+   "teaser": "Nachts, wenn alle schlafen, gehen Idas Blumen heimlich auf den Ball.",
+   "duration": 960,
+   "audio": "audio/03.mp3"
+  },
+  {
+   "day": 4,
+   "title": "Däumelinchen",
+   "chapter": "Das Seerosenblatt",
+   "teaser": "Ein Mädchen, nicht größer als ein Daumen, sucht seinen Platz in der großen Welt.",
+   "duration": 1320,
+   "audio": "audio/04.mp3"
+  },
+  {
+   "day": 5,
+   "title": "Der Schweinehirt",
+   "chapter": "Der Kaiserhof",
+   "teaser": "Ein Prinz verkleidet sich als Schweinehirt, um eine hochmütige Prinzessin zu prüfen.",
+   "duration": 600,
+   "audio": null
+  },
+  {
+   "day": 6,
+   "title": "Das Feuerzeug",
+   "chapter": "Der hohle Baum",
+   "teaser": "Ein Soldat findet ein altes Feuerzeug – und drei Hunde mit sehr großen Augen.",
+   "duration": 1080,
+   "audio": "audio/06.mp3"
+  },
+  {
+   "day": 7,
+   "title": "Des Kaisers neue Kleider",
+   "chapter": "Die Webstube",
+   "teaser": "Zwei Betrüger weben einen Stoff, den nur Kluge sehen können. Oder eben niemand.",
+   "duration": 660,
+   "audio": "audio/07.mp3"
+  },
+  {
+   "day": 8,
+   "title": "Das hässliche junge Entlein",
+   "chapter": "Der Entenhof",
+   "teaser": "Das graue Küken passt nirgends hin – bis es eines Tages sein Spiegelbild im Wasser sieht.",
+   "duration": 1500,
+   "audio": "audio/08.mp3"
+  },
+  {
+   "day": 9,
+   "title": "Die Stopfnadel",
+   "chapter": "Der Rinnstein",
+   "teaser": "Eine Stopfnadel hält sich für etwas sehr Feines und reist stolz durch die Welt.",
+   "duration": 480,
+   "audio": "audio/09.mp3"
+  },
+  {
+   "day": 10,
+   "title": "Die wilden Schwäne",
+   "chapter": "Die Küste",
+   "teaser": "Elisa strickt Hemden aus Nesseln, um ihre elf Brüder zu erlösen – und darf dabei kein Wort sprechen.",
+   "duration": 2100,
+   "audio": "audio/10.mp3"
+  },
+  {
+   "day": 11,
+   "title": "Die Schneekönigin",
+   "chapter": "Das Schloss der Schneekönigin",
+   "teaser": "Ein Splitter vom Zauberspiegel trifft Kay ins Herz, und Gerda macht sich auf den langen Weg nach Norden.",
+   "duration": 4200,
+   "audio": "audio/11.mp3"
+  },
+  {
+   "day": 12,
+   "title": "Die Hirtin und der Schornsteinfeger",
+   "chapter": "Der Schornstein",
+   "teaser": "Zwei Porzellanfiguren wagen die große Flucht – durch den Schornstein hinaus in die Welt.",
+   "duration": 720,
+   "audio": "audio/12.mp3"
+  },
+  {
+   "day": 13,
+   "title": "Die alte Straßenlaterne",
+   "chapter": "Die alte Gasse",
+   "teaser": "Eine alte Laterne erinnert sich an alles, was sie in ihren Nächten gesehen hat.",
+   "duration": 960,
+   "audio": "audio/13.mp3"
+  },
+  {
+   "day": 14,
+   "title": "Der fliegende Koffer",
+   "chapter": "Über den Dächern",
+   "teaser": "Ein junger Mann steigt in einen Koffer, der fliegen kann, und landet bei einer Prinzessin im Turm.",
+   "duration": 720,
+   "audio": "audio/14.mp3"
+  },
+  {
+   "day": 15,
+   "title": "Das alte Haus",
+   "chapter": "Das Haus gegenüber",
+   "teaser": "Ein kleiner Junge besucht den alten Mann im Haus gegenüber – und das Haus erzählt mit.",
+   "duration": 960,
+   "audio": "audio/15.mp3"
+  },
+  {
+   "day": 16,
+   "title": "Der Schneemann",
+   "chapter": "Der Hof vor dem Ofenfenster",
+   "teaser": "Ein frisch gebauter Schneemann sehnt sich ausgerechnet nach dem warmen Ofen.",
+   "duration": 720,
+   "audio": "audio/16.mp3"
+  },
+  {
+   "day": 17,
+   "title": "Die kleine Seejungfrau",
+   "chapter": "Der Meeresgrund",
+   "teaser": "Die jüngste Meerprinzessin gibt ihre Stimme für einen Platz in der Welt der Menschen.",
+   "duration": 3000,
+   "audio": "audio/17.mp3"
+  },
+  {
+   "day": 18,
+   "title": "Das Mädchen mit den Schwefelhölzern",
+   "chapter": "Die Straßenecke",
+   "teaser": "In der letzten Nacht des Jahres zündet ein Mädchen ein Streichholz nach dem anderen an.",
+   "duration": 360,
+   "audio": "audio/18.mp3"
+  },
+  {
+   "day": 19,
+   "title": "Der Tannenbaum",
+   "chapter": "Der Wald",
+   "teaser": "Ein kleiner Tannenbaum kann es kaum erwarten, groß zu werden und zu glänzen.",
+   "duration": 1080,
+   "audio": "audio/19.mp3"
+  },
+  {
+   "day": 20,
+   "title": "Des Kaisers Nachtigall",
+   "chapter": "Der Porzellanpalast",
+   "teaser": "Der Kaiser bekommt eine prächtige Nachtigall aus Gold und Edelsteinen – und vergisst die echte.",
+   "duration": 1320,
+   "audio": "audio/20.mp3"
+  },
+  {
+   "day": 21,
+   "title": "Fünf aus einer Schote",
+   "chapter": "Das Dachfenster",
+   "teaser": "Fünf Erbsen springen aus ihrer Schote, jede in ein anderes Abenteuer.",
+   "duration": 480,
+   "audio": "audio/21.mp3"
+  },
+  {
+   "day": 22,
+   "title": "Die Prinzessin auf der Erbse",
+   "chapter": "Die zwanzig Matratzen",
+   "teaser": "Eine einzige Erbse unter zwanzig Matratzen verrät die echte Prinzessin.",
+   "duration": 240,
+   "audio": "audio/22.mp3"
+  },
+  {
+   "day": 23,
+   "title": "Die Schnecke und der Rosenstrauch",
+   "chapter": "Der Rosengarten",
+   "teaser": "Eine Schnecke und ein Rosenstrauch streiten darüber, was man der Welt schuldig ist.",
+   "duration": 360,
+   "audio": "audio/23.mp3"
+  },
+  {
+   "day": 24,
+   "title": "Ole Luköie",
+   "chapter": "Ole Luköies Traumland",
+   "teaser": "Eine Woche lang kommt der Sandmann jede Nacht mit seinem bunten Schirm zu Hjalmar.",
+   "duration": 2100,
+   "audio": "audio/24.mp3"
+  }
+ ]
+}

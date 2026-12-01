@@ -1,0 +1,2 @@
+Hier kommen die Aufnahmen hin: 01.mp3, 02.mp3 … 24.mp3 (oder .m4a, dann den Pfad in days.json anpassen).
+Empfehlung: mono, 64–96 kbit/s. Erst kurz vor dem jeweiligen Tag hochladen.
